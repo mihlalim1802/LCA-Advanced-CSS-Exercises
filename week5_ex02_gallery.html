@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="week5_ex02_style.css">
+</head>
+<body>
+
+    <h1>Image Gallery</h1>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="landscape">Landscapes</button>
+        <button class="filter-btn" data-filter="portrait">Portraits</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery">
+
+        <!-- Card -->
+        <div class="card landscape">
+            <img src="https://via.placeholder.com/300" alt="">
+            <div class="card-content">
+                <h3>Mountain View</h3>
+                <span>Landscape</span>
+            </div>
+            <div class="overlay">
+                <p>Beautiful mountain scenery</p>
+            </div>
+        </div>
+
+        <div class="card portrait">
+            <img src="https://via.placeholder.com/300" alt="">
+            <div class="card-content">
+                <h3>Smiling Girl</h3>
+                <span>Portrait</span>
+            </div>
+            <div class="overlay">
+                <p>Natural light portrait</p>
+            </div>
+        </div>
+
+        <div class="card architecture">
+            <img src="https://via.placeholder.com/300" alt="">
+            <div class="card-content">
+                <h3>Modern Building</h3>
+                <span>Architecture</span>
+            </div>
+            <div class="overlay">
+                <p>Clean modern design</p>
+            </div>
+        </div>
+
+        <!-- Duplicate & change categories to reach 12 -->
+        <!-- Just copy these and mix classes: landscape / portrait / architecture -->
+
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.active').classList.remove('active');
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                cards.forEach(card => {
+                    card.style.display = "block";
+
+                    if (filter !== "all" && !card.classList.contains(filter)) {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
